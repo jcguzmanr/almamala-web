@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 
 type CabeceraProps = {
   sobreFoto?: boolean;
-  enlace: { href: string; texto: string };
+  enlaces: { href: string; texto: string }[];
 };
 
-export default function Cabecera({ sobreFoto = false, enlace }: CabeceraProps) {
+export default function Cabecera({ sobreFoto = false, enlaces }: CabeceraProps) {
   return (
     <header
       className={cn(
@@ -17,18 +17,26 @@ export default function Cabecera({ sobreFoto = false, enlace }: CabeceraProps) {
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2.5 md:px-8">
-        <Image
-          src="/images/v2/logo.webp"
-          alt="Alma Mala, pisco artesanal"
-          width={500}
-          height={580}
-          priority
-          className={cn("w-auto", sobreFoto ? "h-16 md:h-20" : "h-12 md:h-14")}
-        />
+        <Link href="/">
+          <Image
+            src="/images/v2/logo.webp"
+            alt="Alma Mala, ir al inicio"
+            width={500}
+            height={580}
+            priority
+            className={cn("w-auto", sobreFoto ? "h-16 md:h-20" : "h-12 md:h-14")}
+          />
+        </Link>
         <div className="flex items-center gap-4">
-          <Link href={enlace.href} className="py-3 text-sm font-semibold hover:text-alma-dorado-claro">
-            {enlace.texto}
-          </Link>
+          {enlaces.map((enlace) => (
+            <Link
+              key={enlace.href}
+              href={enlace.href}
+              className="py-3 text-sm font-semibold hover:text-alma-dorado-claro"
+            >
+              {enlace.texto}
+            </Link>
+          ))}
           <CartButton />
         </div>
       </div>

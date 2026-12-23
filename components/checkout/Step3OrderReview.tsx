@@ -115,46 +115,45 @@ export default function Step3OrderReview({
     <div className="space-y-6">
       {/* Información de tu compra */}
       <div 
-        className="p-6 bg-white/10 backdrop-blur-md rounded-md border border-alma-dorado-oscuro/20 shadow-lg"
-        style={{ backdropFilter: 'blur(12px) saturate(150%)' }}
+        className="p-6 bg-alma-blanco-hueso/[0.07] rounded-2xl"
       >
-        <h2 className="text-xl font-bold text-alma-dorado-oscuro mb-6">Información de tu compra</h2>
+        <h2 className="text-2xl font-bold text-alma-blanco-hueso mb-6 font-serif">Información de tu compra</h2>
         
         {/* Productos */}
         <div className="mb-6">
-          <h3 className="font-semibold text-alma-dorado-oscuro mb-3">Productos</h3>
+          <h3 className="font-semibold text-alma-blanco-hueso mb-3">Productos</h3>
           <div className="space-y-3">
             {items.map((item, index) => (
               <div key={`${item.productoId}-${item.volumen}-${index}`} className="flex justify-between">
                 <div>
-                  <p className="font-medium text-alma-dorado-oscuro">
+                  <p className="font-medium text-alma-blanco-hueso">
                     {item.tipoPisco} - {item.volumen}
                   </p>
-                  <p className="text-sm text-alma-dorado-oscuro/80">Cantidad: {item.cantidad}</p>
+                  <p className="text-sm text-alma-blanco-hueso/85">Cantidad: {item.cantidad}</p>
                 </div>
-                <p className="font-semibold text-alma-dorado-oscuro">{formatPrice(item.precio * item.cantidad)}</p>
+                <p className="font-semibold text-alma-blanco-hueso">{formatPrice(item.precio * item.cantidad)}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Totales */}
-        <div className="mb-6 pb-6 border-b border-alma-dorado-oscuro/30">
-          <h3 className="font-semibold text-alma-dorado-oscuro mb-3">{CART_TEXTS.totals.title}</h3>
+        <div className="mb-6 pb-6 border-b border-alma-blanco-hueso/25">
+          <h3 className="font-semibold text-alma-blanco-hueso mb-3">{CART_TEXTS.totals.title}</h3>
           <div className="space-y-3">
             <div className="flex justify-between">
-              <span className="text-alma-dorado-oscuro">{CART_TEXTS.totals.subtotal.label}</span>
-              <span className="font-semibold text-alma-dorado-oscuro">{formatPrice(subtotal)}</span>
+              <span className="text-alma-blanco-hueso">{CART_TEXTS.totals.subtotal.label}</span>
+              <span className="font-semibold text-alma-blanco-hueso">{formatPrice(subtotal)}</span>
             </div>
 
             <div className="flex justify-between">
-              <span className="text-alma-dorado-oscuro">{CART_TEXTS.totals.shipping.label}</span>
+              <span className="text-alma-blanco-hueso">{CART_TEXTS.totals.shipping.label}</span>
               <div className="text-right">
-                <span className="font-semibold text-alma-dorado-oscuro block">
+                <span className="font-semibold text-alma-blanco-hueso block">
                   {getShippingOptionText(shippingOption)}
                 </span>
                 {shippingOption === "regular" && limaZone && (
-                  <span className="text-sm text-alma-dorado-oscuro/80">
+                  <span className="text-sm text-alma-blanco-hueso/85">
                     {limaZone === "provincias" ? "Provincias" : limaZone.toUpperCase()}:{" "}
                     {ZONE_PRICES[limaZone as Exclude<typeof limaZone, null>] === null ? "Consultar" : formatPrice(shippingCost)}
                   </span>
@@ -164,10 +163,10 @@ export default function Step3OrderReview({
 
             {bottleReturnDiscount > 0 && (
               <div className="flex justify-between">
-                <span className="text-alma-dorado-oscuro">
+                <span className="text-alma-blanco-hueso">
                   Devolución de botellas (Beta)
                 </span>
-                <span className="font-semibold text-alma-dorado-oscuro">
+                <span className="font-semibold text-alma-blanco-hueso">
                   – {formatPrice(bottleReturnDiscount)}
                 </span>
               </div>
@@ -175,15 +174,15 @@ export default function Step3OrderReview({
 
             {couponCode && (
               <div className="flex justify-between">
-                <span className="text-alma-dorado-oscuro">Código de cupón</span>
-                <span className="font-semibold text-alma-dorado-oscuro">{couponCode}</span>
+                <span className="text-alma-blanco-hueso">Código de cupón</span>
+                <span className="font-semibold text-alma-blanco-hueso">{couponCode}</span>
               </div>
             )}
 
-            <div className="border-t border-alma-dorado-oscuro/30 pt-3 mt-3">
+            <div className="border-t border-alma-blanco-hueso/25 pt-3 mt-3">
               <div className="flex justify-between">
-                <span className="text-lg font-bold text-alma-dorado-oscuro">{CART_TEXTS.totals.total.label}</span>
-                <span className="text-lg font-bold text-alma-dorado-oscuro">{formatPrice(total)}</span>
+                <span className="text-lg font-bold text-alma-blanco-hueso">{CART_TEXTS.totals.total.label}</span>
+                <span className="text-lg font-bold text-alma-blanco-hueso">{formatPrice(total)}</span>
               </div>
             </div>
           </div>
@@ -191,26 +190,26 @@ export default function Step3OrderReview({
 
         {/* Información de envío */}
         <div>
-          <h3 className="font-semibold text-alma-dorado-oscuro mb-3">Información de envío</h3>
+          <h3 className="font-semibold text-alma-blanco-hueso mb-3">Información de envío</h3>
           <div className="space-y-2 text-sm">
-            <p className="text-alma-dorado-oscuro">
-              <span className="font-medium text-alma-dorado-oscuro">Nombre:</span> {shippingInfo.nombre} {shippingInfo.apellidos}
+            <p className="text-alma-blanco-hueso">
+              <span className="font-medium text-alma-blanco-hueso">Nombre:</span> {shippingInfo.nombre} {shippingInfo.apellidos}
             </p>
-            <p className="text-alma-dorado-oscuro">
-              <span className="font-medium text-alma-dorado-oscuro">Email:</span> {shippingInfo.email}
+            <p className="text-alma-blanco-hueso">
+              <span className="font-medium text-alma-blanco-hueso">Email:</span> {shippingInfo.email}
             </p>
-            <p className="text-alma-dorado-oscuro">
-              <span className="font-medium text-alma-dorado-oscuro">Celular:</span> {shippingInfo.celular}
+            <p className="text-alma-blanco-hueso">
+              <span className="font-medium text-alma-blanco-hueso">Celular:</span> {shippingInfo.celular}
             </p>
-            <p className="text-alma-dorado-oscuro">
-              <span className="font-medium text-alma-dorado-oscuro">DNI/CE:</span> {shippingInfo.dni}
+            <p className="text-alma-blanco-hueso">
+              <span className="font-medium text-alma-blanco-hueso">DNI/CE:</span> {shippingInfo.dni}
             </p>
-            <p className="text-alma-dorado-oscuro">
-              <span className="font-medium text-alma-dorado-oscuro">Dirección:</span> {shippingInfo.direccion}
+            <p className="text-alma-blanco-hueso">
+              <span className="font-medium text-alma-blanco-hueso">Dirección:</span> {shippingInfo.direccion}
               {shippingInfo.referencia && ` - ${shippingInfo.referencia}`}
             </p>
-            <p className="text-alma-dorado-oscuro">
-              <span className="font-medium text-alma-dorado-oscuro">Ubicación:</span> {shippingInfo.distrito}, {shippingInfo.provincia}, {shippingInfo.departamento}
+            <p className="text-alma-blanco-hueso">
+              <span className="font-medium text-alma-blanco-hueso">Ubicación:</span> {shippingInfo.distrito}, {shippingInfo.provincia}, {shippingInfo.departamento}
             </p>
           </div>
         </div>
@@ -221,15 +220,15 @@ export default function Step3OrderReview({
 
       {/* Error */}
       {error && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-md">
+        <div className="p-4 bg-red-50 border border-red-200 rounded-xl">
           <p className="text-sm text-red-700">{error}</p>
         </div>
       )}
 
       {/* Información antes del botón */}
-      <div className="p-4 bg-alma-dorado-claro/20 border border-alma-dorado-oscuro/30 rounded-md">
-        <p className="font-semibold text-alma-dorado-oscuro mb-2">{CART_TEXTS.checkout.continueInfo.title}</p>
-        <ul className="list-disc list-inside space-y-1 text-sm text-alma-dorado-oscuro">
+      <div className="p-4 bg-alma-blanco-hueso/[0.07] rounded-2xl">
+        <p className="font-semibold text-alma-blanco-hueso mb-2">{CART_TEXTS.checkout.continueInfo.title}</p>
+        <ul className="list-disc list-inside space-y-1 text-sm text-alma-blanco-hueso">
           {CART_TEXTS.checkout.continueInfo.points.map((point, index) => (
             <li key={index}>{point}</li>
           ))}
@@ -237,20 +236,20 @@ export default function Step3OrderReview({
       </div>
 
       {/* Botones de navegación */}
-      <div className="fixed bottom-0 left-0 right-0 bg-alma-verde-profundo/95 backdrop-blur-sm border-t border-alma-dorado-oscuro/30 shadow-lg p-4 z-50">
+      <div className="fixed bottom-0 left-0 right-0 bg-alma-verde-profundo/95 backdrop-blur-sm border-t border-alma-blanco-hueso/25 shadow-lg p-4 z-50">
         <div className="max-w-4xl mx-auto flex gap-4">
           <button
             type="button"
             onClick={onBack}
             disabled={loading}
-            className="flex-[0.2] px-6 py-4 border border-alma-dorado-oscuro text-alma-dorado-claro rounded-md font-semibold hover:bg-alma-dorado-oscuro/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex-[0.2] px-6 py-4 border border-alma-blanco-hueso/40 text-alma-blanco-hueso rounded-full font-semibold hover:bg-alma-dorado-oscuro/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Volver
           </button>
           <button
             onClick={handleFinalizeOrder}
             disabled={loading}
-            className="flex-1 px-6 py-4 bg-alma-dorado-oscuro text-alma-verde-profundo rounded-md font-semibold text-lg hover:bg-alma-dorado-claro hover:text-alma-verde-profundo disabled:bg-alma-verde-seco/50 disabled:text-alma-dorado-oscuro/50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+            className="flex-1 px-6 py-4 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full font-semibold text-lg hover:bg-alma-dorado-claro disabled:bg-alma-verde-seco/50 disabled:text-alma-blanco-hueso/70 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
           >
             {loading ? (
               <>

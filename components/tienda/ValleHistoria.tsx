@@ -57,14 +57,16 @@ const BOTON =
 
 export default function ValleHistoria() {
   const hayPedido = useCart().getItemCount() > 0;
-  const [seleccion, setSeleccion] = useState<{ uva: UvaId; formato: FormatoId }>({
+  const [seleccion, setSeleccion] = useState<{ uva: UvaId; formato: FormatoId; vez: number }>({
     uva: "Italia",
     formato: "750",
+    vez: 0,
   });
   const damajuana = useMemo(() => getFormatos().find((f) => f.id === "4l"), []);
 
   const pedir = (uva: UvaId, formato: FormatoId) => {
-    setSeleccion({ uva, formato });
+    // `vez` reinicia el selector aunque se repita la misma elección.
+    setSeleccion(({ vez }) => ({ uva, formato, vez: vez + 1 }));
     const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("pedir")?.scrollIntoView({ behavior: suave ? "smooth" : "auto" });
   };
@@ -175,6 +177,8 @@ export default function ValleHistoria() {
           className="-z-20 object-cover object-[42%_100%]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-alma-verde-profundo/85 via-alma-verde-profundo/10 to-transparent lg:bg-gradient-to-r lg:from-alma-verde-profundo/80 lg:via-alma-verde-profundo/30" />
+        {/* La mesa se funde con el color de la sección de pedido, sin corte. */}
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-[24%] bg-gradient-to-t from-alma-verde-profundo from-30% to-transparent" />
         <div className="absolute inset-x-0 bottom-[11%] flex justify-center lg:left-[34%]">
           <Image
             src="/images/v2/DAMAJUANA.webp"
@@ -200,15 +204,15 @@ export default function ValleHistoria() {
       </section>
 
       <section id="pedir" className="bg-alma-verde-profundo">
-        <div className="mx-auto max-w-6xl px-5 py-10 md:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 pb-12 pt-6 md:px-8 lg:pb-20 lg:pt-12">
+          <h2 className="mb-8 font-serif text-4xl font-bold leading-tight lg:mb-12 lg:text-6xl">Arma tu pedido</h2>
           <Compra
-            tono="noche"
-            titulo="Llévalo a tu mesa"
+            key={seleccion.vez}
             uvaInicial={seleccion.uva}
             formatoInicial={seleccion.formato}
           />
           <p className="mt-10 max-w-xl text-sm leading-relaxed opacity-85">
-            Armas tu pedido aquí y al final se abre WhatsApp con todo escrito. Ahí coordinamos el pago y la
+            Al final se abre WhatsApp con tu pedido escrito. Ahí coordinamos el pago y la
             entrega.
           </p>
         </div>

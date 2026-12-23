@@ -248,7 +248,7 @@
 }
 
 
-/* Propuestas de tienda (/tienda y /valle) */
+/* Portada y pedido */
 .botella-escena {
   filter: drop-shadow(0 18px 14px rgba(3, 22, 28, 0.35));
 }
@@ -273,11 +273,6 @@
 
   .sube {
     animation: sube 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-
-  .sombra-parra {
-    transform-origin: 100% 0;
-    animation: parra 9s ease-in-out infinite alternate;
   }
 
   /* Ligado al scroll donde el navegador lo soporta; en el resto se ve fijo. */
@@ -318,15 +313,6 @@
   from {
     opacity: 0;
     transform: translateY(70px);
-  }
-}
-
-@keyframes parra {
-  from {
-    transform: scale(1.03) rotate(0deg);
-  }
-  to {
-    transform: scale(1.06) rotate(0.7deg);
   }
 }
 

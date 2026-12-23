@@ -35,7 +35,7 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
                         ? "bg-alma-dorado-oscuro border-2 border-alma-dorado-oscuro shadow-lg shadow-alma-dorado-oscuro/30 scale-105"
                         : isCompleted
                         ? "bg-transparent border-2 border-alma-dorado-claro"
-                        : "bg-transparent border-2 border-alma-dorado-oscuro/20"
+                        : "bg-transparent border-2 border-alma-blanco-hueso/25"
                     }
                   `}
                 >
@@ -52,7 +52,7 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
                         ${
                           isActive
                             ? "text-alma-verde-profundo"
-                            : "text-alma-dorado-oscuro/40"
+                            : "text-alma-blanco-hueso/75"
                         }
                       `}
                     >
@@ -70,7 +70,7 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
                         ? "text-alma-dorado-claro font-medium"
                         : isCompleted
                         ? "text-alma-dorado-claro/70 font-normal"
-                        : "text-alma-dorado-oscuro/40 font-normal"
+                        : "text-alma-blanco-hueso/75 font-normal"
                     }
                   `}
                 >

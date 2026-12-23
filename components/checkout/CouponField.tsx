@@ -21,7 +21,7 @@ export default function CouponField({ value, onChange }: CouponFieldProps) {
 
   return (
     <div className="space-y-2">
-      <p className="text-sm text-alma-dorado-oscuro/80 mb-4">{CART_TEXTS.coupon.description}</p>
+      <p className="text-sm text-alma-blanco-hueso/85 mb-4">{CART_TEXTS.coupon.description}</p>
 
       <div className="flex gap-2">
         <input
@@ -29,17 +29,17 @@ export default function CouponField({ value, onChange }: CouponFieldProps) {
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           placeholder={CART_TEXTS.coupon.label}
-          className="flex-1 px-4 py-2 border border-alma-dorado-oscuro/40 rounded-md focus:outline-none focus:ring-2 focus:ring-alma-dorado-oscuro bg-white/20 backdrop-blur-sm text-alma-dorado-oscuro placeholder:text-alma-dorado-oscuro/50"
+          className="min-w-0 flex-1 px-4 py-2 border border-alma-blanco-hueso/25 rounded-xl focus:outline-none focus:ring-2 focus:ring-alma-dorado-oscuro bg-alma-blanco-hueso/[0.07] text-alma-blanco-hueso placeholder:text-alma-blanco-hueso/60"
         />
         <button
           onClick={handleApply}
-          className="px-6 py-2 bg-alma-dorado-oscuro text-alma-verde-profundo rounded-md hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors font-medium"
+          className="px-6 py-2 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors font-medium"
         >
           {CART_TEXTS.coupon.button}
         </button>
       </div>
 
-      <p className="text-xs text-alma-dorado-oscuro/70 italic">{CART_TEXTS.coupon.note}</p>
+      <p className="text-xs text-alma-blanco-hueso/85 italic">{CART_TEXTS.coupon.note}</p>
     </div>
   );
 }

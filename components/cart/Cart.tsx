@@ -21,12 +21,12 @@ export default function Cart() {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] p-8">
-        <p className="text-xl text-alma-dorado-claro mb-4">Tu carrito está vacío</p>
+        <p className="text-xl text-alma-dorado-claro mb-4">Tu pedido está vacío</p>
         <a
-          href="/"
-          className="px-6 py-3 bg-alma-dorado-oscuro text-alma-verde-profundo rounded-md hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors font-semibold"
+          href="/#pedir"
+          className="px-6 py-3 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors font-semibold"
         >
-          Ver catálogo
+          Elige tu botella
         </a>
       </div>
     );
@@ -51,13 +51,7 @@ export default function Cart() {
   return (
     <div className="max-w-4xl mx-auto p-4 md:p-8 space-y-6 pb-32">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-alma-dorado-claro">Carrito de compras</h1>
-        <a
-          href="/"
-          className="px-4 py-2 text-alma-dorado-oscuro border border-alma-dorado-oscuro rounded-md hover:bg-alma-dorado-claro/20 transition-colors font-medium"
-        >
-          ← Seguir comprando
-        </a>
+        <h1 className="text-3xl md:text-4xl font-bold text-alma-blanco-hueso font-serif">Tu pedido</h1>
       </div>
 
       {/* Indicador de pasos */}

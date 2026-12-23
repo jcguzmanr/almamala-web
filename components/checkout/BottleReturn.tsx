@@ -90,17 +90,17 @@ export default function BottleReturn({ returns, onReturnsChange }: BottleReturnP
   const shouldBeExpanded = isExpanded || hasReturns;
 
   return (
-    <div className="p-6 bg-white/10 backdrop-blur-md rounded-md border border-alma-dorado-oscuro/20 shadow-lg">
+    <div className="p-6 bg-alma-blanco-hueso/[0.07] rounded-2xl">
       {/* Botón expandible */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center justify-between text-left transition-colors hover:bg-white/5 rounded-md p-2 -m-2"
+        className="w-full flex items-center justify-between text-left transition-colors hover:bg-white/5 rounded-xl p-2 -m-2"
       >
         <div className="flex items-center gap-2">
-          <h2 className="text-xl font-bold text-alma-dorado-claro">Devolución de botellas</h2>
+          <h2 className="text-2xl font-bold text-alma-blanco-hueso font-serif">Devolución de botellas</h2>
           <BetaTag />
         </div>
-        <span className="text-alma-dorado-oscuro text-sm">
+        <span className="text-alma-blanco-hueso text-sm">
           {shouldBeExpanded ? "−" : "+"}
         </span>
       </button>
@@ -108,7 +108,7 @@ export default function BottleReturn({ returns, onReturnsChange }: BottleReturnP
       {/* Contenido expandible */}
       {shouldBeExpanded && (
         <div className="mt-4 space-y-4 animate-fade-in">
-          <p className="text-sm text-alma-dorado-oscuro/80">
+          <p className="text-sm text-alma-blanco-hueso/85">
             ¿Tienes botellas vacías de Alma Mala? Indica cuántas devolverás y recibe un beneficio por cada una.
           </p>
 
@@ -121,11 +121,11 @@ export default function BottleReturn({ returns, onReturnsChange }: BottleReturnP
 
               return (
                 <div key={`${item.productoId}-${item.volumen}`} className="space-y-2">
-                  <label className="block text-sm font-medium text-alma-dorado-oscuro">
+                  <label className="block text-sm font-medium text-alma-blanco-hueso">
                     {getProductName(item)}
                   </label>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs text-alma-dorado-oscuro/70 whitespace-nowrap">
+                    <span className="text-xs text-alma-blanco-hueso/85 whitespace-nowrap">
                       Botellas que devolverás:
                     </span>
                     <input
@@ -136,9 +136,9 @@ export default function BottleReturn({ returns, onReturnsChange }: BottleReturnP
                       onChange={(e) =>
                         handleReturnChange(item.productoId, item.volumen, parseInt(e.target.value) || 0)
                       }
-                      className="flex-1 px-3 py-2 bg-white/10 border border-alma-dorado-oscuro/30 rounded-md text-alma-dorado-oscuro focus:outline-none focus:border-alma-dorado-oscuro focus:ring-1 focus:ring-alma-dorado-oscuro"
+                      className="flex-1 px-3 py-2 bg-alma-blanco-hueso/[0.07] border border-alma-blanco-hueso/25 rounded-xl text-alma-blanco-hueso focus:outline-none focus:border-alma-dorado-oscuro focus:ring-1 focus:ring-alma-dorado-oscuro"
                     />
-                    <span className="text-xs text-alma-dorado-oscuro/60 whitespace-nowrap">
+                    <span className="text-xs text-alma-blanco-hueso/85 whitespace-nowrap">
                       (máx. {item.cantidad})
                     </span>
                   </div>
@@ -148,7 +148,7 @@ export default function BottleReturn({ returns, onReturnsChange }: BottleReturnP
           </div>
 
           <div className="mt-3">
-            <p className="text-xs text-alma-dorado-oscuro/50">
+            <p className="text-xs text-alma-blanco-hueso/75">
               La devolución de botellas está sujeta a validación física al momento de la entrega o coordinación posterior. Alma Mala se reserva el derecho de ajustar el beneficio si las botellas no cumplen condiciones mínimas.
             </p>
           </div>

@@ -8,7 +8,6 @@ export type UvaId = "Italia" | "Mosto Verde" | "Quebranta";
 export type Formato = {
   id: FormatoId;
   nombre: string;
-  detalle: string;
   foto: { src: string; width: number; height: number };
   opciones: { uva: UvaId; precio: number; item: Omit<CartItem, "cantidad"> }[];
 };
@@ -17,24 +16,21 @@ const FORMATOS: Omit<Formato, "opciones">[] = [
   {
     id: "500",
     nombre: "500 ml",
-    detalle: "Para llevar a una cena",
     foto: { src: "/images/v2/500ML.webp", width: 230, height: 1100 },
   },
   {
     id: "750",
     nombre: "750 ml",
-    detalle: "Para tener en casa",
     foto: { src: "/images/v2/750ML.webp", width: 313, height: 1100 },
   },
   {
     id: "4l",
     nombre: "Damajuana 4 L",
-    detalle: "Para la mesa larga",
     foto: { src: "/images/v2/DAMAJUANA.webp", width: 496, height: 1100 },
   },
 ];
 
-const UVAS: UvaId[] = ["Italia", "Mosto Verde", "Quebranta"];
+export const UVAS: UvaId[] = ["Italia", "Mosto Verde", "Quebranta"];
 
 /** Qué cambia en el vaso con cada uva. Texto corto para elegir rápido. */
 export const NOTAS_UVA: Record<UvaId, string> = {

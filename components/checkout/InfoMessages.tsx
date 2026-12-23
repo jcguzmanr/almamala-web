@@ -9,8 +9,8 @@ export default function InfoMessages() {
 
   return (
     <>
-      <div className="p-6 bg-alma-dorado-claro/20 border border-alma-dorado-oscuro/30 rounded-md">
-        <h2 className="text-xl font-bold text-alma-dorado-oscuro mb-6">Formas de pago</h2>
+      <div className="p-6 bg-alma-blanco-hueso/[0.07] rounded-2xl">
+        <h2 className="text-2xl font-bold text-alma-blanco-hueso mb-6 font-serif">Formas de pago</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Yape y Plin */}
           <div className="space-y-3">
@@ -22,15 +22,15 @@ export default function InfoMessages() {
                 height={60}
                 className="object-contain"
               />
-              <h3 className="font-semibold text-alma-dorado-oscuro text-lg">Yape y Plin</h3>
+              <h3 className="font-semibold text-alma-blanco-hueso text-lg">Yape y Plin</h3>
             </div>
-            <p className="text-sm text-alma-dorado-oscuro">
+            <p className="text-sm text-alma-blanco-hueso">
               Realiza tu pago al {getYapeNumber()}<br />
               Nombre: {getYapeName()}
             </p>
             <button
               onClick={() => setShowQR(true)}
-              className="mt-3 px-4 py-2 bg-alma-dorado-oscuro text-alma-verde-profundo rounded-md font-semibold hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors"
+              className="mt-3 px-4 py-2 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full font-semibold hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors"
             >
               Ver QR
             </button>
@@ -46,9 +46,9 @@ export default function InfoMessages() {
                 height={60}
                 className="object-contain"
               />
-              <h3 className="font-semibold text-alma-dorado-oscuro text-lg">Transferencia</h3>
+              <h3 className="font-semibold text-alma-blanco-hueso text-lg">Transferencia</h3>
             </div>
-            <p className="text-sm text-alma-dorado-oscuro">
+            <p className="text-sm text-alma-blanco-hueso">
               Interbank:<br />
               0563089133584<br />
               <br />
@@ -77,13 +77,13 @@ export default function InfoMessages() {
               ×
             </button>
             
-            <div className="bg-alma-dorado-claro/10 backdrop-blur-md border-2 border-alma-dorado-oscuro/30 rounded-lg shadow-2xl p-6 md:p-8">
+            <div className="bg-alma-dorado-claro/10 backdrop-blur-md border-2 border-alma-blanco-hueso/25 rounded-lg shadow-2xl p-6 md:p-8">
               {/* Instrucciones */}
               <div className="mb-6">
-                <h3 className="text-xl md:text-2xl font-bold text-alma-dorado-claro mb-4 text-center">
+                <h3 className="text-xl md:text-2xl font-bold text-alma-blanco-hueso mb-4 text-center font-serif">
                   SI REALIZASTE LA COMPRA DESDE TU CELULAR
                 </h3>
-                <div className="space-y-3 text-alma-dorado-oscuro">
+                <div className="space-y-3 text-alma-blanco-hueso">
                   <div className="flex gap-3 items-center">
                     <span className="font-bold text-alma-dorado-claro flex-shrink-0">1.</span>
                     <p className="text-sm md:text-base">Haz una captura de pantalla al QR.</p>
@@ -105,7 +105,7 @@ export default function InfoMessages() {
 
               {/* QR Code */}
               <div className="flex justify-center">
-                <div className="relative w-full max-w-md bg-white p-4 rounded-lg shadow-xl border-2 border-alma-dorado-oscuro/20">
+                <div className="relative w-full max-w-md bg-white p-4 rounded-lg shadow-xl border-2 border-alma-blanco-hueso/25">
                   <Image
                     src="/images/QR_yape.JPG"
                     alt="QR Code Yape"
