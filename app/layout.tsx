@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description: "Alma Mala, desde Mala, Perú. Un destilado trabajado con respeto por la uva, el proceso y el territorio.",
     images: [
       {
-        url: "/images/metatag.png",
+        url: "/images/metatag.jpg",
         width: 1200,
         height: 630,
         alt: "Alma Mala",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Alma Mala | Desde Mala, Perú",
     description: "Alma Mala, desde Mala, Perú. Un destilado trabajado con respeto por la uva, el proceso y el territorio.",
-    images: ["/images/metatag.png"],
+    images: ["/images/metatag.jpg"],
   },
 };
 
