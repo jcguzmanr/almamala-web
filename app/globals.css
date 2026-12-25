@@ -253,6 +253,20 @@
   filter: drop-shadow(0 18px 14px rgba(3, 22, 28, 0.35));
 }
 
+/* Fotos en capas: --avance va de -1 a 1 mientras la escena cruza la pantalla. */
+.capa {
+  transform: translate3d(0, calc(var(--avance) * var(--sube)), 0);
+}
+
+.capa-fondo {
+  transform: translate3d(0, calc(var(--avance) * 9%), 0);
+}
+
+.capa-cuelga {
+  transform: rotate(calc(var(--avance) * var(--grados)))
+    scale(calc(1 + (var(--avance) + 1) / 2 * var(--crece)));
+}
+
 .rayo {
   stroke: #ffd77a;
   stroke-width: 2.5;

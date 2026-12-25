@@ -6,12 +6,15 @@ import { useCart } from "@/contexts/CartContext";
 import { cn } from "@/lib/utils";
 import { getFormatos, precioDesde, soles, type FormatoId, type UvaId } from "@/lib/tienda";
 import Compra from "./Compra";
+import EscenaCapas, { type Capa } from "./EscenaCapas";
 import Rayos from "./Rayos";
 import VideoFondo from "./VideoFondo";
 
 type Capitulo = {
   uva: UvaId;
   imagen: string;
+  /** Con capas, `imagen` es solo el fondo ya relleno y encima va cada pieza recortada. */
+  capas?: Capa[];
   video?: string;
   frase: string;
   texto: string;
@@ -24,7 +27,20 @@ type Capitulo = {
 const CAPITULOS: Capitulo[] = [
   {
     uva: "Italia",
-    imagen: "/images/v2/uva-italia.webp",
+    imagen: "/images/v2/capas/italia-fondo.webp",
+    capas: [
+      { src: "/images/v2/capas/italia-hojas.webp", x: 1540, y: 0, ancho: 260, alto: 295, sube: 2 },
+      {
+        src: "/images/v2/capas/italia-racimo.webp",
+        x: 936,
+        y: 67,
+        ancho: 783,
+        alto: 1176,
+        cuelga: { x: 1468, y: 92, grados: 2.5, crece: 0.08 },
+      },
+      { src: "/images/v2/capas/italia-rama.webp", x: 1268, y: 0, ancho: 532, alto: 542 },
+      { src: "/images/v2/capas/italia-hoja.webp", x: 835, y: 0, ancho: 451, alto: 306, sube: -5.5 },
+    ],
     frase: "Huele a fruta antes de probarlo.",
     texto: "Uva aromática. Flores, mango y maracuyá. Se luce en un sour o en un chilcano.",
     formato: "750",
@@ -33,7 +49,18 @@ const CAPITULOS: Capitulo[] = [
   },
   {
     uva: "Quebranta",
-    imagen: "/images/v2/uva-quebranta.webp",
+    imagen: "/images/v2/capas/quebranta-fondo.webp",
+    capas: [
+      { src: "/images/v2/capas/quebranta-tronco.webp", x: 0, y: 0, ancho: 471, alto: 1350 },
+      {
+        src: "/images/v2/capas/quebranta-racimo.webp",
+        x: 137,
+        y: 231,
+        ancho: 590,
+        alto: 915,
+        cuelga: { x: 318, y: 250, grados: -2.5, crece: 0.1 },
+      },
+    ],
     frase: "Menos perfume, más carácter.",
     texto: "Uva firme, de sabor marcado. Se siente en el cóctel. La servimos en damajuana de 4 L.",
     formato: "4l",
@@ -131,29 +158,33 @@ export default function ValleHistoria() {
       {CAPITULOS.map((c) => (
         <section
           key={c.uva}
-          className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#03161c] lg:items-center"
+          className="relative isolate flex min-h-[80svh] items-end overflow-hidden bg-[#03161c] lg:h-[74svh] lg:max-h-[760px] lg:min-h-[540px] lg:items-center"
         >
-          <div className="acerca absolute inset-0 -z-20">
-            <Image
-              src={c.imagen}
-              alt=""
-              fill
-              sizes="100vw"
-              className={cn(
-                "object-cover",
-                c.lado === "izquierda" ? "object-[78%_30%]" : "object-[14%_30%]"
-              )}
-            />
-            {c.video ? (
-              <VideoFondo
-                src={c.video}
-                className="absolute inset-0 h-full w-full object-cover object-[78%_30%]"
+          {c.capas ? (
+            <EscenaCapas fondo={c.imagen} capas={c.capas} lado={c.lado === "izquierda" ? "derecha" : "izquierda"} />
+          ) : (
+            <div className="acerca absolute inset-0 -z-20">
+              <Image
+                src={c.imagen}
+                alt=""
+                fill
+                sizes="100vw"
+                className={cn(
+                  "object-cover",
+                  c.lado === "izquierda" ? "object-[78%_30%]" : "object-[14%_30%]"
+                )}
               />
-            ) : null}
-          </div>
+              {c.video ? (
+                <VideoFondo
+                  src={c.video}
+                  className="absolute inset-0 h-full w-full object-cover object-[78%_30%]"
+                />
+              ) : null}
+            </div>
+          )}
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#03161c] via-[#03161c]/45 to-transparent lg:hidden" />
 
-          <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-[48svh] md:px-8 lg:py-24">
+          <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-[42svh] md:px-8 lg:py-16">
             <div className={cn("aparece max-w-md", c.lado === "derecha" && "lg:ml-auto")}>
               <h2 className="font-serif text-5xl font-bold leading-none sm:text-6xl lg:text-8xl">{c.uva}</h2>
               <p className="mt-4 font-serif text-xl italic text-alma-dorado-claro lg:mt-6 lg:text-2xl">
@@ -203,7 +234,7 @@ export default function ValleHistoria() {
         </div>
       </section>
 
-      <section id="pedir" className="bg-alma-verde-profundo">
+      <section id="pedir" className="scroll-mt-16 bg-alma-verde-profundo">
         <div className="mx-auto max-w-6xl px-5 pb-12 pt-6 md:px-8 lg:pb-20 lg:pt-12">
           <h2 className="mb-8 font-serif text-4xl font-bold leading-tight lg:mb-12 lg:text-6xl">Arma tu pedido</h2>
           <Compra

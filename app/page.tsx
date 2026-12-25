@@ -16,10 +16,8 @@ export default function Home() {
       <div className="relative">
         <Cabecera
           sobreFoto
-          enlaces={[
-            { href: "/marca", texto: "La marca" },
-            { href: "#pedir", texto: "Pedir" },
-          ]}
+          conPedido
+          enlaces={[{ href: "/marca", texto: "La marca" }]}
         />
         <ValleHistoria />
       </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import CartButton from "@/components/cart/CartButton";
+import BotonPedido from "@/components/tienda/BotonPedido";
 import { cn } from "@/lib/utils";
 
 type SiteHeaderProps = {
@@ -41,7 +42,6 @@ function NavLink({
 export default function SiteHeader({ centerDesktop, below }: SiteHeaderProps) {
   const pathname = usePathname();
   const isMarca = pathname === "/marca";
-  const isComprar = pathname === "/" || pathname === "/carrito";
 
   return (
     <header className="sticky top-0 z-20 border-b border-alma-dorado-oscuro/20 bg-alma-verde-profundo/90 backdrop-blur-md">
@@ -66,9 +66,6 @@ export default function SiteHeader({ centerDesktop, below }: SiteHeaderProps) {
                 <span className="sm:hidden">Marca</span>
                 <span className="hidden sm:inline">La marca</span>
               </NavLink>
-              <NavLink href="/" current={isComprar}>
-                Comprar
-              </NavLink>
             </nav>
           </div>
 
@@ -78,7 +75,8 @@ export default function SiteHeader({ centerDesktop, below }: SiteHeaderProps) {
             </div>
           ) : null}
 
-          <div className="flex-shrink-0">
+          <div className="flex flex-shrink-0 items-center gap-2 sm:gap-4">
+            <BotonPedido />
             <CartButton />
           </div>
         </div>
