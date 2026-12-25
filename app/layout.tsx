@@ -17,6 +17,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://almamalapisco.com"),
+  // "./" se resuelve con la ruta de cada página.
+  alternates: { canonical: "./" },
   title: "Alma Mala | Desde Mala, Perú",
   description: "Alma Mala, desde Mala, Perú. Un destilado trabajado con respeto por la uva, el proceso y el territorio.",
   openGraph: {
