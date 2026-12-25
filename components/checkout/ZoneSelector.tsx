@@ -175,21 +175,21 @@ export default function ZoneSelector({ selectedZone, onZoneSelect }: ZoneSelecto
   return (
     <div className="space-y-4 mt-4">
       <div>
-        <h3 className="text-lg font-semibold text-alma-dorado-oscuro mb-4">
+        <h3 className="text-lg font-semibold text-alma-blanco-hueso mb-4">
           Selecciona tu zona de entrega en Lima
         </h3>
       </div>
 
       {/* Selector de zonas tipo tabs */}
-      <div className="flex border-b-2 border-alma-dorado-oscuro/30 mb-0">
+      <div className="flex border-b-2 border-alma-blanco-hueso/25 mb-0">
         {ZONES.map((zone, index) => (
           <button
             key={zone.id}
             onClick={() => handleZoneClick(zone.id)}
             className={`flex-1 px-4 py-3 text-sm font-medium relative transition-all duration-300 ${
               selectedZone === zone.id
-                ? "text-alma-dorado-oscuro border-b-2 border-alma-dorado-oscuro bg-alma-dorado-claro/10"
-                : "text-alma-dorado-oscuro/70 hover:text-alma-dorado-oscuro hover:bg-white/5"
+                ? "text-alma-blanco-hueso border-b-2 border-alma-dorado-oscuro bg-alma-dorado-claro/10"
+                : "text-alma-blanco-hueso/85 hover:text-alma-dorado-oscuro hover:bg-white/5"
             }`}
             style={{
               borderBottomColor: selectedZone === zone.id ? zone.color : undefined,
@@ -198,7 +198,7 @@ export default function ZoneSelector({ selectedZone, onZoneSelect }: ZoneSelecto
             <div className="flex flex-col items-center gap-1">
               <span className="font-semibold">{zone.name}</span>
               {zone.price !== null && (
-                <span className="text-xs font-bold text-alma-dorado-oscuro/80">
+                <span className="text-xs font-bold text-alma-blanco-hueso/85">
                   {formatPrice(zone.price)}
                 </span>
               )}
@@ -232,18 +232,18 @@ export default function ZoneSelector({ selectedZone, onZoneSelect }: ZoneSelecto
                   style={{ backgroundColor: selectedZoneInfo.color }}
                 />
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-alma-dorado-oscuro mb-2">
+                  <p className="text-sm font-semibold text-alma-blanco-hueso mb-2">
                     {selectedZoneInfo.name}
                   </p>
-                  <p className="text-sm text-alma-dorado-oscuro/80">
+                  <p className="text-sm text-alma-blanco-hueso/85">
                     {selectedZoneInfo.description}
                   </p>
                   {selectedZoneInfo.id === "provincias" && (
-                    <p className="text-xs text-alma-dorado-oscuro/70 mt-2 italic">
+                    <p className="text-xs text-alma-blanco-hueso/85 mt-2 italic">
                       Costo se coordinará al momento del pago
                     </p>
                   )}
-                  <p className="text-xs text-alma-dorado-oscuro/70 mt-2">
+                  <p className="text-xs text-alma-blanco-hueso/85 mt-2">
                     <span className="font-medium">Dirección de origen:</span> {LOCATION.address}
                   </p>
                 </div>
@@ -253,7 +253,7 @@ export default function ZoneSelector({ selectedZone, onZoneSelect }: ZoneSelecto
                   <p className="text-lg font-bold" style={{ color: selectedZoneInfo.color }}>
                     {formatPrice(selectedZoneInfo.price)}
                   </p>
-                  <p className="text-xs text-alma-dorado-oscuro/70">Envío</p>
+                  <p className="text-xs text-alma-blanco-hueso/85">Envío</p>
                 </div>
               )}
             </div>
@@ -262,7 +262,7 @@ export default function ZoneSelector({ selectedZone, onZoneSelect }: ZoneSelecto
       )}
 
       {/* Mapa de Google Maps */}
-      <div className="rounded-lg overflow-hidden border border-alma-dorado-oscuro/20">
+      <div className="rounded-lg overflow-hidden border border-alma-blanco-hueso/25">
         {process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ? (
           <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}>
             <GoogleMap

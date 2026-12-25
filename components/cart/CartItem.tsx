@@ -30,8 +30,7 @@ export default function CartItem({ item }: CartItemProps) {
 
   return (
     <div 
-      className="flex items-center gap-4 p-4 border border-alma-dorado-oscuro/30 rounded-md bg-white/10 backdrop-blur-md shadow-lg"
-      style={{ backdropFilter: 'blur(12px) saturate(150%)' }}
+      className="flex items-center gap-4 p-4 rounded-2xl bg-alma-blanco-hueso/[0.07]"
     >
       {/* Imagen */}
       <div className="relative w-20 h-24 md:w-24 md:h-32 flex-shrink-0">
@@ -46,10 +45,10 @@ export default function CartItem({ item }: CartItemProps) {
 
       {/* Información */}
       <div className="flex-1 min-w-0">
-        <h3 className="font-semibold text-base md:text-lg text-alma-dorado-oscuro mb-1">
+        <h3 className="font-semibold text-base md:text-lg text-alma-blanco-hueso mb-1">
           {item.tipoPisco}
         </h3>
-        <p className="text-sm text-alma-dorado-oscuro/80 mb-2">{item.volumen}</p>
+        <p className="text-sm text-alma-blanco-hueso/85 mb-2">{item.volumen}</p>
         <p className="text-lg font-bold text-alma-dorado-claro">{formatPrice(item.precio)}</p>
       </div>
 
@@ -57,7 +56,7 @@ export default function CartItem({ item }: CartItemProps) {
       <div className="flex flex-col items-center justify-between">
         <button
           onClick={() => removeItem(item.productoId, item.volumen)}
-          className="p-1 text-alma-dorado-oscuro/50 hover:text-red-500 transition-colors"
+          className="p-1 text-alma-blanco-hueso/75 hover:text-red-300 transition-colors"
           aria-label="Eliminar producto"
         >
           <X size={20} />
@@ -66,15 +65,15 @@ export default function CartItem({ item }: CartItemProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={handleDecrease}
-            className="p-1 rounded-full border border-alma-dorado-oscuro/40 hover:bg-alma-dorado-oscuro hover:border-alma-dorado-oscuro hover:text-alma-verde-profundo transition-all duration-200 text-alma-dorado-oscuro"
+            className="p-1 rounded-full border border-alma-blanco-hueso/25 hover:bg-alma-dorado-oscuro hover:border-alma-dorado-oscuro hover:text-alma-verde-profundo transition-all duration-200 text-alma-blanco-hueso"
             aria-label="Disminuir cantidad"
           >
             <Minus size={16} />
           </button>
-          <span className="w-8 text-center font-semibold text-alma-dorado-oscuro">{item.cantidad}</span>
+          <span className="w-8 text-center font-semibold text-alma-blanco-hueso">{item.cantidad}</span>
           <button
             onClick={handleIncrease}
-            className="p-1 rounded-full border border-alma-dorado-oscuro/40 hover:bg-alma-dorado-oscuro hover:border-alma-dorado-oscuro hover:text-alma-verde-profundo transition-all duration-200 text-alma-dorado-oscuro"
+            className="p-1 rounded-full border border-alma-blanco-hueso/25 hover:bg-alma-dorado-oscuro hover:border-alma-dorado-oscuro hover:text-alma-verde-profundo transition-all duration-200 text-alma-blanco-hueso"
             aria-label="Aumentar cantidad"
           >
             <Plus size={16} />

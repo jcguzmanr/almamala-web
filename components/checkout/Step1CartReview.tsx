@@ -80,7 +80,7 @@ export default function Step1CartReview({
     <div className="space-y-6">
       {/* Lista de productos */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-alma-dorado-claro">Productos en tu carrito</h2>
+        <h2 className="text-2xl font-bold text-alma-blanco-hueso font-serif">Productos en tu carrito</h2>
         {items.map((item, index) => (
           <CartItem key={`${item.productoId}-${item.volumen}-${index}`} item={item} />
         ))}
@@ -93,10 +93,9 @@ export default function Step1CartReview({
 
       {/* Opciones de envío */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-alma-dorado-claro">{CART_TEXTS.totals.shipping.label}</h2>
+        <h2 className="text-2xl font-bold text-alma-blanco-hueso font-serif">{CART_TEXTS.totals.shipping.label}</h2>
         <div 
-          className="p-6 bg-white/10 backdrop-blur-md rounded-md border border-alma-dorado-oscuro/20 shadow-lg"
-          style={{ backdropFilter: 'blur(12px) saturate(150%)' }}
+          className="p-6 bg-alma-blanco-hueso/[0.07] rounded-2xl"
         >
           <ShippingOptions
             selectedOption={shippingOption}
@@ -109,10 +108,9 @@ export default function Step1CartReview({
 
       {/* Campo de cupón */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-alma-dorado-claro">{CART_TEXTS.coupon.title}</h2>
+        <h2 className="text-2xl font-bold text-alma-blanco-hueso font-serif">{CART_TEXTS.coupon.title}</h2>
         <div 
-          className="p-6 bg-white/10 backdrop-blur-md rounded-md border border-alma-dorado-oscuro/20 shadow-lg"
-          style={{ backdropFilter: 'blur(12px) saturate(150%)' }}
+          className="p-6 bg-alma-blanco-hueso/[0.07] rounded-2xl"
         >
           <CouponField value={couponCode} onChange={onCouponChange} />
         </div>
@@ -120,33 +118,32 @@ export default function Step1CartReview({
 
       {/* Totales */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-alma-dorado-claro">{CART_TEXTS.totals.title}</h2>
+        <h2 className="text-2xl font-bold text-alma-blanco-hueso font-serif">{CART_TEXTS.totals.title}</h2>
         <div 
-          className="p-6 bg-white/10 backdrop-blur-md rounded-md border border-alma-dorado-oscuro/20 shadow-lg"
-          style={{ backdropFilter: 'blur(12px) saturate(150%)' }}
+          className="p-6 bg-alma-blanco-hueso/[0.07] rounded-2xl"
         >
 
         <div className="space-y-4">
           {/* Subtotal */}
           <div>
             <div className="flex justify-between mb-1">
-              <span className="text-alma-dorado-oscuro font-medium">{CART_TEXTS.totals.subtotal.label}</span>
+              <span className="text-alma-blanco-hueso font-medium">{CART_TEXTS.totals.subtotal.label}</span>
               <span className="font-semibold text-alma-dorado-claro">{formatPrice(subtotal)}</span>
             </div>
-            <p className="text-xs text-alma-dorado-oscuro/70">{CART_TEXTS.totals.subtotal.description}</p>
+            <p className="text-xs text-alma-blanco-hueso/85">{CART_TEXTS.totals.subtotal.description}</p>
           </div>
 
           {/* Envío */}
           <div>
             <div className="flex justify-between mb-1">
-              <span className="text-alma-dorado-oscuro font-medium">{CART_TEXTS.totals.shipping.label}</span>
+              <span className="text-alma-blanco-hueso font-medium">{CART_TEXTS.totals.shipping.label}</span>
               <span className="font-semibold text-alma-dorado-claro">
                 {shippingOption === "regular" && limaZone && ZONE_PRICES[limaZone as Exclude<typeof limaZone, null>] === null
                   ? "Consultar"
                   : formatPrice(shippingCost)}
               </span>
             </div>
-            <p className="text-xs text-alma-dorado-oscuro/70">
+            <p className="text-xs text-alma-blanco-hueso/85">
               {shippingOption === "regular" && limaZone
                 ? `Zona seleccionada: ${limaZone === "provincias" ? "Provincias" : limaZone.toUpperCase()}`
                 : CART_TEXTS.totals.shipping.description}
@@ -157,38 +154,38 @@ export default function Step1CartReview({
           {bottleReturnDiscount > 0 && (
             <div>
               <div className="flex justify-between mb-1">
-                <span className="text-alma-dorado-oscuro font-medium">
+                <span className="text-alma-blanco-hueso font-medium">
                   Devolución de botellas (Beta)
                 </span>
                 <span className="font-semibold text-alma-dorado-claro">
                   – {formatPrice(bottleReturnDiscount)}
                 </span>
               </div>
-              <p className="text-xs text-alma-dorado-oscuro/70">
+              <p className="text-xs text-alma-blanco-hueso/85">
                 Descuento aplicado por retorno de botellas vacías de Alma Mala
               </p>
             </div>
           )}
 
           {/* Total */}
-          <div className="border-t border-alma-dorado-oscuro/30 pt-4 mt-4">
+          <div className="border-t border-alma-blanco-hueso/25 pt-4 mt-4">
             <div className="flex justify-between mb-1">
-              <span className="text-lg font-bold text-alma-dorado-oscuro">{CART_TEXTS.totals.total.label}</span>
+              <span className="text-lg font-bold text-alma-blanco-hueso">{CART_TEXTS.totals.total.label}</span>
               <span className="text-lg font-bold text-alma-dorado-claro">{formatPrice(total)}</span>
             </div>
-            <p className="text-xs text-alma-dorado-oscuro/70">{CART_TEXTS.totals.total.description}</p>
+            <p className="text-xs text-alma-blanco-hueso/85">{CART_TEXTS.totals.total.description}</p>
           </div>
         </div>
         </div>
       </div>
 
       {/* Botón continuar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-alma-verde-profundo/95 backdrop-blur-sm border-t border-alma-dorado-oscuro/30 shadow-lg p-4 z-50">
+      <div className="fixed bottom-0 left-0 right-0 bg-alma-verde-profundo/95 backdrop-blur-sm border-t border-alma-blanco-hueso/25 shadow-lg p-4 z-50">
         <div className="max-w-4xl mx-auto">
           <button
             onClick={onNext}
             disabled={!canProceed}
-            className="w-full px-6 py-4 bg-alma-dorado-oscuro text-alma-verde-profundo rounded-md font-semibold text-lg hover:bg-alma-dorado-claro hover:text-alma-verde-profundo disabled:bg-alma-verde-seco/50 disabled:text-alma-dorado-oscuro/50 disabled:cursor-not-allowed transition-colors"
+            className="w-full px-6 py-4 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full font-semibold text-lg hover:bg-alma-dorado-claro disabled:bg-alma-verde-seco/50 disabled:text-alma-blanco-hueso/70 disabled:cursor-not-allowed transition-colors"
           >
             Continuar - {formatPrice(total)}
           </button>
