@@ -30,7 +30,7 @@ export default function InfoMessages() {
             </p>
             <button
               onClick={() => setShowQR(true)}
-              className="mt-3 px-4 py-2 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full font-semibold hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors"
+              className="mt-3 px-4 py-2 boton-oro rounded-full font-semibold"
             >
               Ver QR
             </button>

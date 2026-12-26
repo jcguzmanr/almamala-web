@@ -23,7 +23,7 @@ const FOCO =
 function Paso({ numero, children }: { numero: number; children: ReactNode }) {
   return (
     <span className="flex items-center gap-3 font-serif text-2xl font-bold lg:text-3xl">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-alma-dorado-oscuro font-sans text-base font-bold text-alma-negro-carbon">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-alma-dorado-claro/70 font-sans text-base font-semibold text-alma-dorado-claro">
         {numero}
       </span>
       {children}
@@ -33,7 +33,7 @@ function Paso({ numero, children }: { numero: number; children: ReactNode }) {
 
 export default function Compra({ uvaInicial = "Italia", formatoInicial = "750" }: CompraProps) {
   const formatos = useMemo(() => getFormatos(), []);
-  const { addItem, getItemCount } = useCart();
+  const { addItem, getItemCount, getSubtotal } = useCart();
   const [formatoId, setFormatoId] = useState<FormatoId>(formatoInicial);
   const [uva, setUva] = useState<UvaId>(uvaInicial);
   const [cantidad, setCantidad] = useState(1);
@@ -192,7 +192,10 @@ export default function Compra({ uvaInicial = "Italia", formatoInicial = "750" }
             <button
               type="button"
               onClick={agregar}
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-alma-dorado-oscuro px-5 font-bold text-alma-negro-carbon transition hover:bg-alma-dorado-claro active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alma-dorado-oscuro"
+              className={cn(
+                "flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 font-semibold active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alma-dorado-oscuro",
+                hayPedido ? "boton-vidrio" : "boton-oro"
+              )}
             >
               {agregado ? (
                 <>
@@ -206,12 +209,14 @@ export default function Compra({ uvaInicial = "Italia", formatoInicial = "750" }
           <p className="mt-3 text-sm opacity-85" aria-live="polite">
             Tu elección: {formato.nombre}, {opcion.uva}.
           </p>
+          {/* En el celular este paso vive en la barra fija de abajo. */}
           {hayPedido ? (
             <Link
-              href="/carrito"
-              className="mt-4 hidden text-sm font-semibold underline decoration-alma-dorado-oscuro decoration-2 underline-offset-4 md:inline-block"
+              href="/carrito#envio"
+              className="entra boton-oro mt-5 hidden min-h-14 items-center justify-between rounded-full px-7 font-semibold active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alma-dorado-claro md:flex"
             >
-              Ver mi pedido
+              <span>Finalizar pedido</span>
+              <span className="tabular-nums">{soles(getSubtotal())}</span>
             </Link>
           ) : null}
         </div>

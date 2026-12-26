@@ -33,7 +33,7 @@ export default function CouponField({ value, onChange }: CouponFieldProps) {
         />
         <button
           onClick={handleApply}
-          className="px-6 py-2 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors font-medium"
+          className="px-6 py-2 boton-oro rounded-full font-semibold"
         >
           {CART_TEXTS.coupon.button}
         </button>
