@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { getWhatsAppDisplayNumber, getWhatsAppNumber } from "@/lib/app-config";
 import { fuentesMarca } from "@/lib/fuentes-marca";
+import { estaOculta } from "@/lib/paginas-ocultas";
 
 export default function Footer() {
   const contacto = [
@@ -57,14 +58,16 @@ export default function Footer() {
                 ASISTENCIA AL CLIENTE
               </h3>
               <ul className="space-y-2">
-                <li>
-                  <Link
-                    href="/terminos-y-condiciones"
-                    className="text-alma-dorado-oscuro/90 hover:text-alma-dorado-claro transition-colors text-sm"
-                  >
-                    Términos y Condiciones
-                  </Link>
-                </li>
+                {estaOculta("terminos-y-condiciones") ? null : (
+                  <li>
+                    <Link
+                      href="/terminos-y-condiciones"
+                      className="text-alma-dorado-oscuro/90 hover:text-alma-dorado-claro transition-colors text-sm"
+                    >
+                      Términos y Condiciones
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <Link
                     href="/politica"
@@ -119,14 +122,16 @@ export default function Footer() {
                     Acerca de Alma Mala
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href="/preguntas-frecuentes"
-                    className="text-alma-dorado-oscuro/90 hover:text-alma-dorado-claro transition-colors text-sm"
-                  >
-                    Preguntas Frecuentes
-                  </Link>
-                </li>
+                {estaOculta("preguntas-frecuentes") ? null : (
+                  <li>
+                    <Link
+                      href="/preguntas-frecuentes"
+                      className="text-alma-dorado-oscuro/90 hover:text-alma-dorado-claro transition-colors text-sm"
+                    >
+                      Preguntas Frecuentes
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
 

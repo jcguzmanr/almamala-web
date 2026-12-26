@@ -1,4 +1,5 @@
 import pagesContent from "@/data/pages-content.json";
+import { estaOculta } from "@/lib/paginas-ocultas";
 
 export type PageContent = {
   title: string;
@@ -6,6 +7,7 @@ export type PageContent = {
 };
 
 export function getPageContent(slug: string): PageContent | null {
+  if (estaOculta(slug)) return null;
   const content = (pagesContent as Record<string, PageContent>)[slug];
   return content || null;
 }
