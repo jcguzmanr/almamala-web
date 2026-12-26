@@ -17,7 +17,7 @@ export const metadata: Metadata = {
       "Alma Mala, pisco craft del Valle de Mala. Mesa contemporánea, uva precisa, prueba de lugar.",
     images: [
       {
-        url: "/images/metatag.png",
+        url: "/images/metatag.jpg",
         width: 1200,
         height: 630,
         alt: "Alma Mala",
