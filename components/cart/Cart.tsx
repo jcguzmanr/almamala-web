@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 import CheckoutSteps from "@/components/checkout/CheckoutSteps";
 import Step1CartReview from "@/components/checkout/Step1CartReview";
@@ -17,6 +17,14 @@ export default function Cart() {
   const [limaZone, setLimaZone] = useState<LimaZone>(null);
   const [bottleReturns, setBottleReturns] = useState<BottleReturn[]>([]);
   const [shippingInfo, setShippingInfo] = useState<ShippingInfo | null>(null);
+
+  // Cada paso abre desde arriba. Al entrar no se toca: /carrito#envio llega a la entrega.
+  const pasoAnterior = useRef(currentStep);
+  useEffect(() => {
+    if (pasoAnterior.current === currentStep) return;
+    pasoAnterior.current = currentStep;
+    window.scrollTo(0, 0);
+  }, [currentStep]);
 
   if (items.length === 0) {
     return (
