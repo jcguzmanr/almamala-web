@@ -286,7 +286,7 @@ export default function Step2ShippingInfo({
           </button>
           <button
             type="submit"
-            className="flex-1 px-6 py-4 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full font-semibold text-lg hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors"
+            className="flex-1 px-6 py-4 boton-oro rounded-full font-semibold text-lg"
           >
             Continuar
           </button>

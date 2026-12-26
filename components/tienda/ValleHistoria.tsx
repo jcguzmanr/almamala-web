@@ -79,8 +79,10 @@ const CAPITULOS: Capitulo[] = [
   },
 ];
 
-const BOTON =
-  "inline-flex min-h-12 items-center rounded-full bg-alma-dorado-oscuro px-7 font-bold text-alma-negro-carbon transition hover:bg-alma-dorado-claro active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-alma-dorado-claro";
+const BASE_BOTON =
+  "inline-flex min-h-12 items-center rounded-full px-7 font-semibold active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-alma-dorado-claro";
+const BOTON = `boton-oro ${BASE_BOTON}`;
+const BOTON_VIDRIO = `boton-vidrio ${BASE_BOTON}`;
 
 export default function ValleHistoria() {
   const hayPedido = useCart().getItemCount() > 0;
@@ -191,7 +193,7 @@ export default function ValleHistoria() {
                 {c.frase}
               </p>
               <p className="mt-3 leading-relaxed lg:text-lg">{c.texto}</p>
-              <button type="button" onClick={() => pedir(c.uva, c.formato)} className={cn(BOTON, "mt-6 lg:mt-8")}>
+              <button type="button" onClick={() => pedir(c.uva, c.formato)} className={cn(BOTON_VIDRIO, "mt-6 lg:mt-8")}>
                 {c.boton}
               </button>
             </div>
@@ -226,7 +228,7 @@ export default function ValleHistoria() {
             <button
               type="button"
               onClick={() => pedir("Italia", "4l")}
-              className={cn(BOTON, "mt-5 lg:mt-8")}
+              className={cn(BOTON_VIDRIO, "mt-5 lg:mt-8")}
             >
               Damajuana desde {damajuana ? soles(precioDesde(damajuana)) : ""}
             </button>
@@ -234,18 +236,32 @@ export default function ValleHistoria() {
         </div>
       </section>
 
-      <section id="pedir" className="scroll-mt-16 bg-alma-verde-profundo">
-        <div className="mx-auto max-w-6xl px-5 pb-12 pt-6 md:px-8 lg:pb-20 lg:pt-12">
-          <h2 className="mb-8 font-serif text-4xl font-bold leading-tight lg:mb-12 lg:text-6xl">Arma tu pedido</h2>
-          <Compra
-            key={seleccion.vez}
-            uvaInicial={seleccion.uva}
-            formatoInicial={seleccion.formato}
+      <section id="pedir" className="relative isolate scroll-mt-16 overflow-hidden bg-alma-verde-profundo">
+        {/* El valle detrás le da algo que mostrar al vidrio; arriba y abajo se funde con el verde. */}
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcSet="/images/v2/valle-movil.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/v2/valle.webp"
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 -z-20 h-full w-full object-cover max-lg:scale-110 max-lg:blur-lg"
           />
-          <p className="mt-10 max-w-xl text-sm leading-relaxed opacity-85">
-            Al final se abre WhatsApp con tu pedido escrito. Ahí coordinamos el pago y la
-            entrega.
-          </p>
+        </picture>
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,#062F3C_0%,rgba(6,47,60,0.3)_28%,rgba(6,47,60,0.3)_72%,#062F3C_100%)]" />
+        <div className="mx-auto max-w-6xl px-3 pb-14 pt-6 sm:px-5 md:px-8 lg:pb-24 lg:pt-12">
+          <div className="vidrio rounded-[28px] px-4 pb-7 pt-6 sm:px-7 lg:rounded-[36px] lg:p-12">
+            <h2 className="mb-7 font-serif text-4xl font-bold leading-tight lg:mb-10 lg:text-6xl">Arma tu pedido</h2>
+            <Compra
+              key={seleccion.vez}
+              uvaInicial={seleccion.uva}
+              formatoInicial={seleccion.formato}
+            />
+            <p className="mt-10 max-w-xl text-sm leading-relaxed opacity-85">
+              Al final se abre WhatsApp con tu pedido escrito. Ahí coordinamos el pago y la
+              entrega.
+            </p>
+          </div>
         </div>
       </section>
     </>

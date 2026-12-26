@@ -24,7 +24,7 @@ export default function Cart() {
         <p className="text-xl text-alma-dorado-claro mb-4">Tu pedido está vacío</p>
         <a
           href="/#pedir"
-          className="px-6 py-3 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full hover:bg-alma-dorado-claro hover:text-alma-verde-profundo transition-colors font-semibold"
+          className="px-6 py-3 boton-oro rounded-full font-semibold"
         >
           Elige tu botella
         </a>

@@ -249,7 +249,7 @@ export default function Step3OrderReview({
           <button
             onClick={handleFinalizeOrder}
             disabled={loading}
-            className="flex-1 px-6 py-4 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full font-semibold text-lg hover:bg-alma-dorado-claro disabled:bg-alma-verde-seco/50 disabled:text-alma-blanco-hueso/70 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+            className="flex-1 px-6 py-4 boton-oro rounded-full font-semibold text-lg disabled:text-alma-blanco-hueso/70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {loading ? (
               <>

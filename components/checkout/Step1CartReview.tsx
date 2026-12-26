@@ -185,7 +185,7 @@ export default function Step1CartReview({
           <button
             onClick={onNext}
             disabled={!canProceed}
-            className="w-full px-6 py-4 bg-alma-dorado-oscuro text-alma-negro-carbon rounded-full font-semibold text-lg hover:bg-alma-dorado-claro disabled:bg-alma-verde-seco/50 disabled:text-alma-blanco-hueso/70 disabled:cursor-not-allowed transition-colors"
+            className="w-full px-6 py-4 boton-oro rounded-full font-semibold text-lg disabled:text-alma-blanco-hueso/70 disabled:cursor-not-allowed"
           >
             Continuar - {formatPrice(total)}
           </button>

@@ -12,7 +12,7 @@ export default function NotFound() {
       <div className="flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="rounded-full bg-alma-dorado-oscuro px-4 py-2 text-alma-verde-profundo transition-colors hover:bg-alma-dorado-claro focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alma-dorado-claro"
+          className="rounded-full boton-oro px-4 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alma-dorado-claro"
         >
           Ir a comprar
         </Link>

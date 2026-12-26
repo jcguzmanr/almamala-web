@@ -37,7 +37,7 @@ export default function ShippingOptions({
   const shouldShowZoneSelector = selectedOption === "regular" && onZoneSelect !== undefined;
 
   return (
-    <div className="space-y-4">
+    <div id="envio" className="scroll-mt-36 space-y-4">
       <p className="text-sm text-alma-blanco-hueso/85 mb-4">{CART_TEXTS.totals.shipping.description}</p>
 
       <div className="space-y-3">
