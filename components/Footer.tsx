@@ -51,7 +51,7 @@ export default function Footer() {
       {/* Sección principal con enlaces */}
       <div className="bg-alma-verde-profundo py-12">
         <div className="max-w-6xl mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-flow-col md:auto-cols-fr">
             {/* Asistencia al Cliente */}
             <div>
               <h3 className="text-alma-dorado-claro font-bold text-lg mb-4">
@@ -76,31 +76,35 @@ export default function Footer() {
                     Política de Privacidad
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href="/diversidad"
-                    className="text-alma-dorado-oscuro/90 hover:text-alma-dorado-claro transition-colors text-sm"
-                  >
-                    Diversidad
-                  </Link>
-                </li>
+                {estaOculta("diversidad") ? null : (
+                  <li>
+                    <Link
+                      href="/diversidad"
+                      className="text-alma-dorado-oscuro/90 hover:text-alma-dorado-claro transition-colors text-sm"
+                    >
+                      Diversidad
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
 
             {/* Sostenibilidad */}
-            <div>
-              <h3 className="text-alma-dorado-claro font-bold text-lg mb-4">SOSTENIBILIDAD</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link
-                    href="/descuento-botellas-retornables"
-                    className="text-alma-dorado-oscuro/90 hover:text-alma-dorado-claro transition-colors text-sm"
-                  >
-                    Descuento por Botellas Retornables
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            {estaOculta("descuento-botellas-retornables") ? null : (
+              <div>
+                <h3 className="text-alma-dorado-claro font-bold text-lg mb-4">SOSTENIBILIDAD</h3>
+                <ul className="space-y-2">
+                  <li>
+                    <Link
+                      href="/descuento-botellas-retornables"
+                      className="text-alma-dorado-oscuro/90 hover:text-alma-dorado-claro transition-colors text-sm"
+                    >
+                      Descuento por Botellas Retornables
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            )}
 
             {/* Acerca de */}
             <div>
