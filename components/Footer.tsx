@@ -7,7 +7,7 @@ import { estaOculta } from "@/lib/paginas-ocultas";
 
 export default function Footer() {
   const contacto = [
-    { titulo: "Dirección depósito", valor: "Simón Bolívar 344, Pueblo Libre, Lima" },
+    { titulo: "Dirección depósito", valor: "Av. Simón Bolívar 1095, Pueblo Libre, Lima" },
     { titulo: "Horario", valor: "Lunes a viernes, 10 AM a 8 PM" },
     {
       titulo: "WhatsApp pedidos",
