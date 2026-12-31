@@ -29,6 +29,7 @@ export function generateMetadata({ params }: Props): Metadata {
       description: producto.descripcion,
       images: [{ url: producto.imagen, width: 900, height: 1192, alt: producto.nombre }],
     },
+    twitter: { card: "summary_large_image", title, description: producto.descripcion, images: [producto.imagen] },
   };
 }
 

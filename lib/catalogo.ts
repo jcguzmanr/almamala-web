@@ -101,7 +101,7 @@ export function datosProducto(producto: ProductoCatalogo) {
       priceCurrency: MONEDA,
       availability: `https://schema.org/${producto.disponible ? "InStock" : "OutOfStock"}`,
       itemCondition: "https://schema.org/NewCondition",
-      eligibleRegion: { "@type": "Country", name: "PE" },
+      eligibleRegion: { "@type": "Country", name: "Perú" },
       seller: { "@id": `${SITIO}/#organizacion` },
     },
   };
