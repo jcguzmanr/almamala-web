@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import DatosEstructurados from "@/components/seo/DatosEstructurados";
 import AvisoLegal from "@/components/tienda/AvisoLegal";
 import BarraPedido from "@/components/tienda/BarraPedido";
 import Cabecera from "@/components/tienda/Cabecera";
 import ValleHistoria from "@/components/tienda/ValleHistoria";
+import { datosTienda } from "@/lib/catalogo";
 import { fuentesMarca } from "@/lib/fuentes-marca";
 
 export const metadata: Metadata = {
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className={`${fuentesMarca} flex-1 bg-alma-verde-profundo text-alma-blanco-hueso`}>
+      <DatosEstructurados datos={datosTienda()} />
       <div className="relative">
         <Cabecera
           sobreFoto
